@@ -84,18 +84,20 @@ impl State {
             view_formats: vec![],
         };
 
-        if size.width > 0 && size.height > 0 {
-            surface.configure(&device, &config)
+        let is_surface_configured = size.width > 0 && size.height > 0;
+
+        if is_surface_configured {
+            surface.configure(&device, &config);
         }
 
-        let is_surface_configured = size.width > 0 && size.height > 0;
+
         Self {
             window,
             surface,
             device,
             queue,
             config,
-            is_surface_configured: false,
+            is_surface_configured,
         }
     }
 
@@ -181,12 +183,16 @@ impl ApplicationHandler for App {
                 .create_window(
                     Window::default_attributes()
                         .with_transparent(true)
-                        .with_decorations(false),
+                        .with_decorations(false)
+                        .with_visible(false), // starting off invisible so we avoid the window flashing white
                 )
                 .unwrap(),
         );
 
-        self.state = Some(pollster::block_on(State::new(window)));
+        let mut state = pollster::block_on(State::new(window));
+        state.render();
+        state.window.set_visible(true);
+        self.state = Some(state);
     }
 
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _window_id: WindowId, event: WindowEvent) {
