@@ -4,8 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+device_query = "4.0.1"
 env_logger = "0.11.13"
+image = "0.25.10"
 log = "0.4.35"
 pollster = "1.0.3"
 wgpu = "31.0.1"
 winit = "0.30.13"
+bytemuck = "1.25.2"
