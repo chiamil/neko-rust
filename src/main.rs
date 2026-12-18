@@ -428,9 +428,9 @@ impl ApplicationHandler for App {
             if let Some(state) = &mut self.state {
                 if state.update() {
                     state.window.request_redraw();
-                    event_loop.set_control_flow(ControlFlow::WaitUntil(Instant::now() + TICK_INTERVAL)); // without re-arming, the timer fires once and stops.
                 }
             }
+            event_loop.set_control_flow(ControlFlow::WaitUntil(Instant::now() + TICK_INTERVAL)); // without re-arming, the timer fires once and stops.
         }
 
 
